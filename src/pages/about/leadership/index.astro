@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import InnerHero from '../../../components/InnerHero.astro';
+const expertise = [
+  { title:'人工智能应用与模型部署', text:'长期从事人工智能技术落地与应用，具备自然语言处理（NLP）理论基础，熟悉 Transformer 架构、GPU 算力配置、Ollama 平台搭建与高性能部署，围绕业务需求构建稳定、高效的大模型服务基础设施。具有模型微调（Fine-tuning）、Embedding 嵌入、向量数据库检索及 RAG（检索增强生成）应用开发经验。' },
+  { title:'大语言模型与智能体技术', text:'研究与实践大语言模型（LLM）及智能体（Agent）的基本机制，包括 LLM API、KV Cache、Agent Loop、工具使用、推理、规划、Skills、MCP、记忆、子智能体及多智能体协作。持续开展提示词工程（Prompt Engineering）、上下文工程（Context Engineering）与智能体运行框架工程（Harness Engineering）相关实践。' },
+  { title:'智能体产品实践与体验优化', text:'持续使用代码类及通用类智能体产品，将其融入日常工作与生活，具有多个 AI 编程项目实践经验。使用与研究的产品包括 Claude Code、Pi Agent、Codex、Devin、OpenCode、Manus、OpenClaw、Hermes 和 Personal Agent 等。关注智能体运行框架开发、开发者体验、产品细节，以及异常分支、边界条件与失败场景，围绕真实用户任务推动产品落地与体验优化。' },
+];
+---
+<SiteLayout title="部门领导" description="东莞城市学院图书馆部门领导介绍" active="about">
+  <InnerHero eyebrow="LIBRARY LEADERSHIP" title="部门领导" description="东莞城市学院图书馆" icon="person" />
+  <section class="page-shell leadership-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="/about/">关于本馆</a><span>›</span><span>部门领导</span></nav>
+    <article class="leader-profile">
+      <header><span class="eyebrow">馆长介绍</span><h2>陈显龙</h2><p class="position">东莞城市学院信息中心主任、图书馆馆长</p><div class="profile-tags"><span>副研究馆员</span><span>自然语言处理</span><span>智能信息检索</span></div></header>
+      <section class="profile-section"><h3>个人简介</h3><p>陈显龙，东莞城市学院图书馆馆长、信息中心主任，图书馆副研究馆员。研究方向为自然语言处理与智能信息检索，长期关注人工智能技术的实际应用与智能体产品建设。</p></section>
+      <section class="profile-section"><h3>技术专长与实践方向</h3><div class="expertise-list">{expertise.map((item,index)=><section class="expertise-item"><span>0{index+1}</span><div><h4>{item.title}</h4><p>{item.text}</p></div></section>)}</div></section>
+      <section class="profile-section"><h3>联系方式</h3><dl class="contact-list"><div><dt>联系电话</dt><dd><a href="tel:13549267866">13549267866</a></dd></div><div><dt>电子邮箱</dt><dd><a href="mailto:chenxianlong@163.com">chenxianlong@163.com</a></dd></div></dl></section>
+    </article>
+    <a class="back-link" href="/about/">← 返回关于本馆</a>
+  </section>
+</SiteLayout>
+<style>
+  .leadership-page{max-width:1040px;padding-bottom:56px}.leader-profile{background:white;border:1px solid #dce6df;border-radius:14px;overflow:hidden;margin-top:20px}.leader-profile>header{padding:38px clamp(22px,5vw,48px);background:#edf4ef;border-bottom:1px solid #dce6df}.eyebrow{color:#8b7338;font-size:12px;font-weight:700;letter-spacing:.15em}.leader-profile h2{font-size:36px;color:#105a37;margin:12px 0}.position{color:#345a44;line-height:1.8;margin:0 0 20px;font-size:17px}.profile-tags{display:flex;gap:10px;flex-wrap:wrap}.profile-tags span{font-size:12px;padding:5px 12px;background:white;border:1px solid #cfdfd4;border-radius:20px;color:#346149}.profile-section{padding:28px clamp(22px,5vw,48px);border-bottom:1px solid #e7ede8}.profile-section:last-child{border-bottom:0}.profile-section h3{margin:0 0 18px;color:#105a37;font-size:21px}.profile-section p{line-height:1.95;color:#506658;margin:0}.expertise-list{display:grid;gap:24px}.expertise-item{display:flex;gap:18px}.expertise-item>span{font:26px Georgia,serif;color:#ae914c;flex:none}.expertise-item h4{margin:0 0 9px;color:#29543a;font-size:17px}.contact-list{margin:0;display:grid;gap:14px}.contact-list>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px}.contact-list dt{color:#6b7b70}.contact-list dd{margin:0;overflow-wrap:anywhere}.contact-list a{color:#0b683f}.back-link{margin-top:24px}
+</style>
