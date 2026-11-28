@@ -3,10 +3,10 @@ import { resolve } from 'node:path';
 
 const databasePath = resolve(process.env.LIBRARY_DB_PATH || './data/library.sqlite');
 const db = new DatabaseSync(databasePath);
-const purchasedIds = ['cnki', 'ncpssd', 'chaoxing-digital-books', 'duxiu', 'emerald', 'met-english', 'yinfu-remote', 'yinfu-local', 'guoyan', 'youyue-foreign-books'];
+const purchasedIds = ['cnki', 'ncpssd', 'chaoxing-digital-books', 'duxiu', 'emerald', 'met-english', 'yinfu-remote', 'yinfu-local', 'guoyan'];
 const trialIds = ['trial-pkulaw', 'trial-legacy-715', 'trial-wiley-online-library', 'trial-legacy-738', 'trial-legacy-740', 'trial-legacy-672', 'trial-zhiyuebook', 'trial-legacy-677'];
 const includedIds = [...purchasedIds, ...trialIds];
-const retiredSourceIds = new Set(['cnki-ai', 'domestic-newspapers', 'national-library', 'vpn-external-access', 'zsyyb', 'zszwx']);
+const retiredSourceIds = new Set(['youyue-foreign-books', 'cnki-ai', 'domestic-newspapers', 'national-library', 'vpn-external-access', 'zsyyb', 'zszwx']);
 const now = new Date().toISOString();
 
 db.exec('BEGIN IMMEDIATE');
