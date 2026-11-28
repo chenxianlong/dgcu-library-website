@@ -14,14 +14,14 @@ const expertise = [
     <article class="leader-profile">
       <header><img class="leader-avatar" src="/images/chen-xianlong.png" alt="陈显龙馆长肖像" width="176" height="176" /><div><span class="eyebrow">馆长介绍</span><h2>陈显龙</h2><p class="position">东莞城市学院图书馆馆长、信息化与实验中心主任</p><div class="profile-tags"><span>副研究馆员</span><span>自然语言处理</span><span>智能信息检索</span></div></div></header>
       <section class="profile-section"><h3>个人简介</h3><p>陈显龙，东莞城市学院图书馆馆长、信息化与实验中心主任，软件工程硕士、图书馆副研究馆员。研究方向为自然语言处理与智能信息检索，专注人工智能技术的实际应用与智能体建设。</p></section>
-      <section class="profile-section"><h3>技术专长与实践方向</h3><div class="expertise-list">{expertise.map((item,index)=><section class="expertise-item"><span>0{index+1}</span><div><h4>{item.title}</h4><p>{item.text}</p></div></section>)}</div></section>
-      <section class="profile-section"><h3>本地部署、推理优化与模型微调</h3>
+      <section class="profile-section"><h3>技术专长与实践方向</h3><div class="expertise-list">{expertise.map((item,index)=><section class="expertise-item"><span>0{index+1}</span><div><h4>{item.title}</h4><p>{item.text}</p></div></section>)}
+      <section class="expertise-item"><span>04</span><div><h4>本地部署、推理优化与模型微调</h4>
         <ul class="deployment-expertise">
           <li><strong>本地化推理：</strong>使用 Ollama、llama.cpp、vLLM 等工具在本地或自有算力上运行开源模型，兼顾数据隐私、离线可用性与可控成本。</li>
           <li><strong>量化与性能调优：</strong>通过 4-bit / 8-bit 量化、KV Cache 优化与并发参数调整，在有限显存或内存下争取更快的吞吐与更低的延迟。</li>
           <li><strong>微调（LoRA / QLoRA）：</strong>针对特定领域话术、分类任务或风格对齐，用高质量指令数据对开源基座模型进行低成本参数高效微调。</li>
         </ul>
-      </section>
+      </div></section></div></section>
       <section class="profile-section"><h3>联系方式</h3><dl class="contact-list"><div><dt>联系电话</dt><dd><a href="tel:076923382083">0769-23382083</a></dd></div><div><dt>电子邮箱</dt><dd><a href="mailto:zilong@dgcu.edu.cn">zilong@dgcu.edu.cn</a></dd></div></dl></section>
     </article>
     <a class="back-link" href="/about/">← 返回关于本馆</a>
