@@ -49,6 +49,17 @@ img { display: block; max-width: 100%; }
 .nav-inner a { min-height: 40px; display: grid; place-items: center; font-weight: 600; position: relative; }
 .nav-inner a::after { content: ''; position: absolute; bottom: 0; width: 0; height: 3px; background: #fff; transition: width .2s; }
 .nav-inner a:hover::after, .nav-inner a.active::after { width: 46px; }
+.nav-dropdown { position: relative; min-width: 0; }
+.nav-dropdown summary { min-height: 40px; display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 600; cursor: pointer; list-style: none; position: relative; }
+.nav-dropdown summary::-webkit-details-marker { display: none; }
+.nav-dropdown.active summary::after { content: ''; position: absolute; bottom: 0; width: 46px; height: 3px; background: #fff; }
+.nav-dropdown > .nav-submenu { display: none; position: absolute; top: 100%; left: 0; width: max(100%, 160px); padding: 7px; color: var(--green-800); background: #fff; border: 1px solid var(--line); border-radius: 0 0 8px 8px; box-shadow: 0 12px 28px rgba(0,40,20,.15); z-index: 100; }
+.nav-dropdown[open] > .nav-submenu, .nav-dropdown:focus-within > .nav-submenu { display: block; }
+@media (hover: hover) { .nav-dropdown:hover > .nav-submenu { display: block; } }
+.nav-submenu a { white-space: nowrap; border-radius: 5px; }
+.nav-submenu a:hover { background: var(--green-100); }
+.nav-submenu a::after { display: none; }
+@media (max-width: 760px) { .nav-dropdown { width: 100%; }.nav-dropdown summary { min-height: 48px; border-bottom: 1px solid rgba(255,255,255,.1); }.nav-dropdown > .nav-submenu { position: static; width: 100%; box-shadow: none; border-radius: 0; }.nav-submenu a { color: var(--green-800); } }
 
 .hero { background: #f9fbf9; border-bottom: 1px solid #d4e0d8; overflow: hidden; }
 .hero-inner { min-height: 0; aspect-ratio: 2186 / 672; display: block; overflow: hidden; background: linear-gradient(90deg, rgba(249,251,249,.95) 0%, rgba(249,251,249,.92) 40%, rgba(249,251,249,.68) 62%, rgba(6,75,49,.08) 100%), url('/images/bg2.png') center / contain no-repeat; border-inline: 1px solid #d4e0d8; }

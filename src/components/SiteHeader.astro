@@ -1,4 +1,5 @@
 ---
+import AboutNav from './AboutNav.astro';
 const { active = '' } = Astro.props;
 const nav = [
   ['home', '首页', '/'], ['news', '新闻公告', '/news/'], ['about', '关于本馆', '/about/'],
@@ -21,7 +22,7 @@ const nav = [
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="打开导航"><span class="material-symbols-outlined">menu</span></button>
   </div>
   <nav class="main-nav" id="main-nav" aria-label="主导航"><div class="page-shell nav-inner">
-    {nav.map(([key, label, href]) => <a class:list={{ active: active === key }} href={href}>{label}</a>)}
+    {nav.map(([key, label, href]) => key === 'about' ? <AboutNav active={active === key} /> : <a class:list={{ active: active === key }} href={href}>{label}</a>)}
   </div></nav>
 </header>
 <script>
