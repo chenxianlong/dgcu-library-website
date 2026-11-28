@@ -54,7 +54,7 @@ img { display: block; max-width: 100%; }
 .nav-dropdown summary::-webkit-details-marker { display: none; }
 .nav-dropdown.active summary::after { content: ''; position: absolute; bottom: 0; width: 46px; height: 3px; background: #fff; }
 .nav-dropdown > .nav-submenu { display: none; position: absolute; top: 100%; left: 0; width: max(100%, 160px); padding: 7px; color: var(--green-800); background: #fff; border: 1px solid var(--line); border-radius: 0 0 8px 8px; box-shadow: 0 12px 28px rgba(0,40,20,.15); z-index: 100; }
-.nav-dropdown[open] > .nav-submenu, .nav-dropdown:focus-within > .nav-submenu { display: block; }
+.nav-dropdown:focus-within > .nav-submenu { display: block; }
 @media (hover: hover) { .nav-dropdown:hover > .nav-submenu { display: block; } }
 .nav-submenu a { white-space: nowrap; border-radius: 5px; }
 .nav-submenu a:hover { background: var(--green-100); }

@@ -1,10 +1,10 @@
 ---
 const { active = false } = Astro.props;
 ---
-<details class:list={['nav-dropdown', { active }]}>
-  <summary>关于本馆 <span aria-hidden="true">⌄</span></summary>
+<div class:list={['nav-dropdown', { active }]}>
+  <a href="/about/" class="nav-dropdown-label">关于本馆</a>
   <div class="nav-submenu">
     <a href="/about/">本馆介绍</a>
     <a href="/about/organization/">机构设置</a>
   </div>
-</details>
+</div>
