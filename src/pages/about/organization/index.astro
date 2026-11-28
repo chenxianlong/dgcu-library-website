@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import InnerHero from '../../../components/InnerHero.astro';
+const departments = [
+  { name:'综合采编部', subtitle:'文献建设 · 教材服务', posts:['图书采编','教材服务'], duties:['统筹纸质图书、报刊及电子资源的采购、验收与馆藏建设。','开展文献分类、编目、加工、典藏与目录数据维护，接收整理受赠文献。','负责期刊接收、登到、上架、装订及过刊加工管理。','协助二级学院资料室建设，为学科专业建设及相关评估提供文献资料支持。','开展电子资源使用咨询、文献传递、文献代查代检、检索证明及信息素养教育等工作。','承担师生教材与教本的征订、发放、退换及相关费用核算、结算工作。'] },
+  { name:'流通部', subtitle:'借阅阅览 · 空间服务', posts:['前台岗','书库岗'], duties:['组织日常开闭馆及借阅服务，办理图书借还、超期催还并解答读者咨询。','负责书库图书签收、入库、上架、归架、倒架与定位，维护馆藏排列秩序。','管理报纸登记、整理与阅览服务，维护阅览区域使用秩序。','开展阅览座位与暂存空间管理，做好占位清理和读者服务。','负责馆舍、桌椅、照明、空调等设施日常巡查及维护报修，配合落实消防安全与环境管理。','开展阅读推广、信息素养教育和读者活动，做好志愿者培训与服务安排。'] },
+  { name:'网络部', subtitle:'技术支撑 · 数字服务', note:'与信息化与实验中心合署办公', posts:['系统管理','系统开发','网络管理','数据管理'], duties:['围绕图书馆业务提供系统管理与技术支撑。','开展图书馆相关系统开发与数字服务建设。','承担相关网络管理与运行维护工作。','开展相关数据管理，为资源组织与读者服务提供技术支持。'] },
+];
+---
+<SiteLayout title="机构设置" description="东莞城市学院图书馆部门设置与工作职责" active="about">
+  <InnerHero eyebrow="ORGANIZATION" title="机构设置" description="以馆藏建设为基础，以读者服务为中心，以数字技术为支撑。" icon="account_tree" />
+  <section class="page-shell organization-section">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="/about/">关于本馆</a><span>›</span><span>机构设置</span></nav>
+    <div class="organization-intro"><h2>协同建设，服务师生</h2><p>图书馆围绕馆藏建设、读者服务、场馆维护、座位管理及评估数据支持等工作，形成文献资源建设、流通阅览服务与信息技术支撑相互协同的工作体系。</p></div>
+    <section class="organization-chart" aria-label="图书馆组织结构">
+      <div class="organization-root">东莞城市学院图书馆</div>
+      <div class="organization-branches">{departments.map((department,index)=><div class="organization-branch"><a href={`#department-${index}`}><strong>{department.name}</strong>{department.note && <small>{department.note}</small>}</a><ul>{department.posts.map(post=><li>{post}</li>)}</ul></div>)}</div>
+    </section>
+    <div class="department-list">{departments.map((department,index)=><article id={`department-${index}`} class="department-card"><header><span>0{index+1}</span><div><h2>{department.name}</h2><p>{department.subtitle}</p>{department.note && <small>{department.note}</small>}</div></header><h3>主要职责</h3><ul>{department.duties.map(duty=><li>{duty}</li>)}</ul></article>)}</div>
+    <div class="organization-links"><a href="/about/">← 返回关于本馆</a><a href="/services/">查看读者服务 →</a></div>
+  </section>
+</SiteLayout>
+<style>
+  .organization-section{padding-bottom:56px}.organization-intro{max-width:800px;margin:24px 0 32px}.organization-intro h2{color:#095638;font-size:28px}.organization-intro p{line-height:1.9;color:#53675b}.organization-chart{padding:34px;background:#edf4ef;border:1px solid #d9e5dc;border-radius:14px}.organization-root{width:fit-content;max-width:100%;margin:auto;padding:18px 32px;background:#0b683f;color:white;border-radius:8px;font-size:21px;font-weight:700;text-align:center}.organization-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:34px}.organization-branch{position:relative}.organization-branch:before{content:'';position:absolute;height:34px;width:1px;background:#a8c5b1;top:-34px;left:50%}.organization-branch>a{display:block;min-height:92px;padding:18px;background:white;border:1px solid #b7d0bf;border-radius:8px;text-align:center;color:#145b39}.organization-branch strong{font-size:20px}.organization-branch small{display:block;font-size:12px;line-height:1.7;margin-top:6px}.organization-branch ul{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.organization-branch li{padding:10px 5px;text-align:center;font-size:14px;background:#dfece3;border-radius:5px;color:#315b42}.department-list{display:grid;gap:22px;margin-top:32px}.department-card{padding:30px;background:white;border:1px solid #dce6df;border-radius:12px;scroll-margin-top:24px}.department-card header{display:flex;gap:20px;align-items:start}.department-card header>span{font:32px Georgia,serif;color:#ae914c}.department-card h2{margin:0;color:#115b38;font-size:25px}.department-card header p{margin:7px 0;color:#728174;font-size:14px}.department-card small{color:#607565}.department-card h3{font-size:15px;margin-top:24px;color:#335e46}.department-card ul{padding-left:1.3em;margin-bottom:0;color:#4e6457;line-height:1.95}.department-card li+li{margin-top:8px}.organization-links{display:flex;justify-content:space-between;gap:16px;margin-top:28px;color:#0b683f}@media(max-width:760px){.organization-chart{padding:22px 16px}.organization-branches{grid-template-columns:1fr;gap:30px}.organization-root{font-size:18px;padding:16px}.department-card{padding:22px}}
+</style>
