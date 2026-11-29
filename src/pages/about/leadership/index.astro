@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import InnerHero from '../../../components/InnerHero.astro';
+const expertise = [
+  { title:'人工智能应用与模型部署', text:'长期从事人工智能技术落地与应用，具备自然语言处理（NLP）理论基础，熟悉 Transformer 架构、GPU 算力配置、算力平台部署与推理优化，围绕业务需求构建稳定、高效的大模型服务基础设施。具有大模型蒸馏（distill）、模型微调（Fine-tuning）、词向量嵌入(Embedding)、向量数据库检索及 RAG（检索增强生成）应用开发经验。有过 CUDA 和 Ascend C 算子编写经验，熟悉 CUTLASS、DeepGEMM 等算子库，熟练掌握 PTX ISA、Ascend C API 并深入理解 memory model 和硬件体系结构。' },
+  { title:'大语言模型与智能体技术', text:'研究与实践大语言模型（LLM）及智能体（Agent）的基本机制，包括 LLM API、KV Cache、Agent Loop、工具使用、推理、规划、Skills、MCP、记忆、子智能体及多智能体协作。持续开展提示词工程（Prompt Engineering）、上下文工程（Context Engineering）与智能体运行框架工程（Harness Engineering）相关实践。参与过 LLM 训练、Post-Training、Benchmark/Eval、Agent 研发或模型研发平台建设。面向大模型训练、数据生产与评测，建设统一的 Agent 接入与运行框架，包括执行生命周期、上下文与轨迹管理、工具与环境接口、单 Agent 与多 Agent 运行、资源与预算控制等基础能力。熟悉 tokenizer、模型消息格式、大模型训练、强化学习或评测链路。接入和适配不同 Agent 实现，打通模型服务、沙箱环境及训练评测平台，处理模型请求转发、消息与工具协议转换、配置与能力映射、事件上报和轨迹回传等关键链路。' },
+  { title:'本地部署、推理优化与模型微调', text:'熟练使用 llama.cpp、Ollama、vLLM 与 SGLang 进行开源模型本地及私有化部署，兼顾数据隐私、离线可用性与可控成本。掌握 KV Cache 显存管理、前缀缓存优化、并发与上下文窗口调优。熟悉 FP8、INT8、INT4 等量化方案与精度权衡，能够通过基准压测定位首字延迟（TTFT）、吞吐（TPS）与显存瓶颈，在有限显存或内存条件下实现高效推理。掌握基于 PEFT、LLaMA-Factory、Unsloth 的 LoRA/QLoRA 参数高效微调实践，针对特定领域话术、分类任务或风格对齐，利用高质量指令数据开展低成本微调；具备垂类指令数据清洗、难例挖掘及微调与 RAG 场景选型的评估能力，可独立完成从数据构建、模型微调到效果评测的完整闭环。' },
+  { title:'智能体产品实践与体验优化', text:'持续使用与研究 Claude Code、Pi Agent、Codex、Devin、OpenCode、Manus、OpenClaw、Hermes、Personal Agent 等代码类及通用类智能体产品，并将其融入日常工作与生活，积累了多个 AI 编程项目实践经验。围绕真实用户任务，关注智能体运行框架、开发者体验与产品细节，善于识别异常分支、边界条件及失败场景。精通基于 LangGraph 的确定性状态机开发，擅长设计全局与私有 State、并发归约（Reducer）及多智能体子图（Subgraph）解耦，通过动态上下文裁剪与结构化路由控制执行逻辑和 Token 成本；结合任务拆解、反思纠错与记忆分层，推动模型自主完成自动化脚本、调研整理和工作流编排等多步任务。具备将 Agent 从原型推向生产的工程实践能力，熟练实现数据库级持久化记忆（Checkpointer）、高风险操作人工介入审批（HITL）与副作用幂等设计，结合条件循环、重试及降级机制，支持长周期任务断点续跑并防范死循环。通过节点进度推送与逐 Token 响应等多模式流式输出，以及并发扇出（Map-Reduce）优化用户体感延迟，运用时间旅行（Time Travel）状态快照复现、定位与迭代解决复杂线上问题，持续提升产品可靠性与交互体验。' },
+];
+---
+<SiteLayout title="部门领导" description="东莞城市学院图书馆部门领导介绍" active="about">
+  <InnerHero eyebrow="LIBRARY LEADERSHIP" title="部门领导" description="东莞城市学院图书馆" icon="person" />
+  <section class="page-shell leadership-page">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="/about/">关于本馆</a><span>›</span><span>部门领导</span></nav>
+    <article class="leader-profile">
+      <header><img class="leader-avatar" src="/images/chen-xianlong.png" alt="陈显龙馆长肖像" width="176" height="176" /><div><span class="eyebrow">馆长介绍</span><h2>陈显龙</h2><p class="position">东莞城市学院图书馆馆长、信息化与实验中心主任</p><div class="profile-tags"><span>副研究馆员</span><span>自然语言处理</span><span>智能信息检索</span></div></div></header>
+      <section class="profile-section"><h3>个人简介</h3><p>陈显龙，东莞城市学院图书馆馆长、信息化与实验中心主任，软件工程硕士、图书馆副研究馆员。研究方向为自然语言处理与智能信息检索，专注人工智能技术的实际应用与智能体建设。</p></section>
+      <section class="profile-section"><h3>技术专长与实践方向</h3><div class="expertise-list">{expertise.map((item,index)=><section class="expertise-item"><span>0{index+1}</span><div><h4>{item.title}</h4><p>{item.text}</p></div></section>)}</div></section>
+      <section class="profile-section"><h3>联系方式</h3><dl class="contact-list"><div><dt>联系电话</dt><dd><a href="tel:076923382083">0769-23382083</a></dd></div><div><dt>电子邮箱</dt><dd><a href="mailto:zilong@dgcu.edu.cn">zilong@dgcu.edu.cn</a></dd></div></dl></section>
+    </article>
+    <a class="back-link" href="/about/">← 返回关于本馆</a>
+  </section>
+</SiteLayout>
+<style>
+  .leader-profile>header{display:flex;align-items:center;gap:30px}.leader-avatar{width:176px;height:176px;flex:none;object-fit:cover;border-radius:50%;border:5px solid white;box-shadow:0 6px 22px rgba(13,64,39,.13)}@media(max-width:620px){.leader-profile>header{flex-direction:column;align-items:flex-start;gap:22px}.leader-avatar{width:144px;height:144px}}
+  .leadership-page{max-width:1040px;padding-bottom:56px}.leader-profile{background:white;border:1px solid #dce6df;border-radius:14px;overflow:hidden;margin-top:20px}.leader-profile>header{padding:38px clamp(22px,5vw,48px);background:#edf4ef;border-bottom:1px solid #dce6df}.eyebrow{color:#8b7338;font-size:12px;font-weight:700;letter-spacing:.15em}.leader-profile h2{font-size:36px;color:#105a37;margin:12px 0}.position{color:#345a44;line-height:1.8;margin:0 0 20px;font-size:17px}.profile-tags{display:flex;gap:10px;flex-wrap:wrap}.profile-tags span{font-size:12px;padding:5px 12px;background:white;border:1px solid #cfdfd4;border-radius:20px;color:#346149}.profile-section{padding:28px clamp(22px,5vw,48px);border-bottom:1px solid #e7ede8}.profile-section:last-child{border-bottom:0}.profile-section h3{margin:0 0 18px;color:#105a37;font-size:21px}.profile-section p{line-height:1.95;color:#506658;margin:0}.expertise-list{display:grid;gap:24px}.expertise-item{display:flex;gap:18px}.expertise-item>span{font:26px Georgia,serif;color:#ae914c;flex:none}.expertise-item h4{margin:0 0 9px;color:#29543a;font-size:17px}.contact-list{margin:0;display:grid;gap:14px}.contact-list>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px}.contact-list dt{color:#6b7b70}.contact-list dd{margin:0;overflow-wrap:anywhere}.contact-list a{color:#0b683f}.back-link{margin-top:24px}
+</style>
